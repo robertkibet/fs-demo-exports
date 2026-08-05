@@ -1,59 +1,50 @@
 # Consent Pro / Woodland demo
 
-Static multi-page site (Webflow export) restructured with **shared header & footer** via [Eleventy](https://www.11ty.dev/), ready for **Vercel**.
+Plain **HTML + CSS** site with shared header/footer partials. No template language — only HTML files and a tiny Node build script.
 
 ## Structure
 
 ```
-src/
-  _includes/     # Shared partials: head, navbar, footer, consent, scripts
-  _layouts/      # base.njk (main pages), utility.njk (404 / 401)
-  index.njk      # Home — page body only
-  gallery.njk
-  contact-us.njk
-  404.njk
-  401.njk
-css/ js/ images/ fonts/   # Static assets (passthrough to build output)
-_site/                    # Build output (deployed)
+partials/          Shared pieces (header, footer, head, scripts, …)
+pages/             Full pages that pull partials in
+css/ js/ images/   Static assets
+build.mjs          Resolves includes → writes _site/
+_site/             Build output (deployed to Vercel)
 ```
 
-Edit **navbar**, **footer**, **head**, or **scripts** once in `src/_includes/` and every page picks it up on the next build.
+### Shared includes
 
-## Local development
+In any page:
+
+```html
+<!-- include: partials/header.html -->
+<!-- include: partials/footer.html -->
+```
+
+Edit `partials/header.html` or `partials/footer.html` once; rebuild and every page updates.
+
+## Commands
 
 ```bash
-npm install
-npm run dev        # http://localhost:8080
+npm run build    # → _site/
+npm run dev      # build + local server on :8080
 ```
 
-```bash
-npm run build      # writes to _site/
-```
+No `npm install` required for the build (zero dependencies). Node 18+ only.
 
 ## Deploy to Vercel
 
-1. Push this repo to GitHub/GitLab/Bitbucket.
-2. Import the project in [Vercel](https://vercel.com/new).
-3. Vercel will use `npm run build` and publish `_site` (see `vercel.json`).
-4. Deploy — no extra framework settings required.
+1. Push the repo and import in [Vercel](https://vercel.com/new).
+2. Build command: `npm run build`
+3. Output directory: `_site`
 
-Or from the CLI:
-
-```bash
-npx vercel
-```
+Or: `npx vercel`
 
 ## Routes
 
-| Path            | Page        |
-|-----------------|-------------|
-| `/`             | Home        |
-| `/gallery/`     | Gallery     |
-| `/contact-us/`  | Contact     |
-| `/404.html`     | Not found   |
-
-## Notes
-
-- Asset and nav links use root-absolute paths (`/css/...`, `/gallery/`) so pretty URLs work on every page.
-- Footer section anchors on non-home pages point at `/#section-id`.
-- Consent Pro + GTM scripts live in the shared `head` partial.
+| URL             | Source page            |
+|-----------------|------------------------|
+| `/`             | `pages/index.html`     |
+| `/gallery/`     | `pages/gallery.html`   |
+| `/contact-us/`  | `pages/contact-us.html`|
+| `/404.html`     | `pages/404.html`       |

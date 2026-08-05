@@ -1,10 +1,16 @@
----
-layout: "utility.njk"
-title: "Protected page"
-wfPage: "693fb33ff99961754bac2884"
-permalink: "/401.html"
----
-
+<!doctype html>
+<html
+  data-wf-page="693fb33ff99961754bac2884"
+  data-wf-site="693fb33df99961754bac282f"
+>
+  <head>
+    <!-- include: partials/head.html -->
+    <title>Protected page</title>
+    <meta content="Protected page" property="og:title" />
+    <meta content="Protected page" property="twitter:title" />
+  </head>
+  <body>
+    <!-- include: partials/header-utility.html -->
 <div class="utility-page-wrap">
     <div class="utility-page-content w-password-page w-form">
       <form action="/.wf_auth" method="post" id="email-form" name="email-form" data-name="Email Form" class="utility-page-form w-password-page" data-wf-page-id="693fb33ff99961754bac2884" data-wf-element-id="686fa3d6eb3eb3afaf11a87e00000000000c">
@@ -23,3 +29,9 @@ permalink: "/401.html"
       </form>
     </div>
   </div>
+
+    <!-- include: partials/footer-simple.html -->
+    <!-- include: partials/scripts.html -->
+    <!-- include: partials/mark-nav.html -->
+  </body>
+</html>

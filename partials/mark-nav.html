@@ -1,0 +1,11 @@
+<script>
+  document.querySelectorAll(".nav-menu-wrapper .nav-link[href]").forEach(function (a) {
+    try {
+      var path = new URL(a.href, location.origin).pathname;
+      if (path === location.pathname || path === location.pathname.replace(/\/$/, "") + "/") {
+        a.classList.add("w--current");
+        a.setAttribute("aria-current", "page");
+      }
+    } catch (e) {}
+  });
+</script>

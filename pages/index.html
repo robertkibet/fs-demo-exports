@@ -1,10 +1,16 @@
----
-layout: "base.njk"
-title: "Consent Pro Exported Demo"
-wfPage: "693fb33ff99961754bac287f"
-permalink: "/"
----
-
+<!doctype html>
+<html
+  data-wf-page="693fb33ff99961754bac287f"
+  data-wf-site="693fb33df99961754bac282f"
+>
+  <head>
+    <!-- include: partials/head.html -->
+    <title>Consent Pro Exported Demo</title>
+    <meta content="Consent Pro Exported Demo" property="og:title" />
+    <meta content="Consent Pro Exported Demo" property="twitter:title" />
+  </head>
+  <body>
+    <!-- include: partials/header.html -->
 <section class="hero-section">
       <div class="hero-images-wrapper">
         <div class="hero-image-background"></div>
@@ -742,3 +748,12 @@ permalink: "/"
         </div>
       </div>
     </section>
+
+    <!-- include: partials/footer.html -->
+  <!-- include: partials/page-popups.html -->
+  <!-- include: partials/consent.html -->
+
+    <!-- include: partials/scripts.html -->
+    <!-- include: partials/mark-nav.html -->
+  </body>
+</html>
