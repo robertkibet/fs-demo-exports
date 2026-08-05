@@ -1,0 +1,49 @@
+{% set current = page.url %}
+<div class="navbar-logo-left">
+  <div
+    data-animation="default"
+    data-collapse="medium"
+    data-duration="400"
+    data-easing="ease"
+    data-easing2="ease"
+    role="banner"
+    class="navbar-logo-left-container w-nav"
+  >
+    <div class="container">
+      <div class="navbar-wrapper">
+        <a href="/" class="navbar-brand w-nav-brand"
+          ><img loading="lazy" src="/images/wp-logo.svg" alt="Woodland"
+        /></a>
+        <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
+          <ul role="list" class="nav-menu-two w-list-unstyled">
+            {% if utilityNav %}
+            <li>
+              <a href="/" class="nav-link">Back to Home</a>
+            </li>
+            {% else %}
+            <li>
+              <a
+                href="/gallery/"
+                {% if current == "/gallery/" %}aria-current="page"{% endif %}
+                class="nav-link{% if current == "/gallery/" %} w--current{% endif %}"
+                >Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="/contact-us/"
+                {% if current == "/contact-us/" %}aria-current="page"{% endif %}
+                class="nav-link{% if current == "/contact-us/" %} w--current{% endif %}"
+                >Contact</a
+              >
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+        <div class="menu-button w-nav-button">
+          <div class="w-icon-nav-menu"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
